@@ -103,6 +103,10 @@ def create_app() -> FastAPI:
         allow_headers=["*"],
     )
 
+    @app.get("/")
+    def root() -> dict[str, str]:
+        return {"status": "ok", "docs": "/docs", "health": "/api/health"}
+
     if CHARTS_DIR.exists():
         app.mount("/api/charts", StaticFiles(directory=str(CHARTS_DIR)), name="charts")
 

@@ -1,0 +1,29 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Private / Raw Data (NEVER commit real creator mappings or raw scrapes)
+data/raw/
+data/private_creator_map.json
+data/private_*
+*.private.json
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+
+# Frontend
+node_modules/
+frontend/node_modules/
+frontend/dist/
+.vite/
+
+# OS / Misc
+.DS_Store
+*.log

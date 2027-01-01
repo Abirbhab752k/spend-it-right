@@ -1,0 +1,48 @@
+{
+  "data_mode": "real",
+  "is_bootstrap": false,
+  "source": "YouTube Data API v3",
+  "fetched_at": "2026-12-31T07:04:57.412806+00:00",
+  "api_calls_used": {
+    "search": 18,
+    "channels": 12,
+    "playlistItems": 431,
+    "videos": 423,
+    "estimated_quota_units": 2666
+  },
+  "cutoff_date": "2026-10-26T15:23:15Z",
+  "val_start_date": "2026-08-08T12:00:17Z",
+  "date_span": {
+    "start": "2018-03-02",
+    "end": "2026-12-31"
+  },
+  "coview_change_date": "2026-11-16",
+  "post_coview_change_count": 3016,
+  "total_posts": 20149,
+  "pre_cutoff_posts": 15862,
+  "post_cutoff_posts": 4287,
+  "total_creators": 110,
+  "niches": [
+    "college_lifestyle",
+    "fitness_wellness",
+    "personal_finance",
+    "skincare_beauty",
+    "tech_gadgets"
+  ],
+  "niche_split": {
+    "skincare_beauty": 4600,
+    "tech_gadgets": 4200,
+    "fitness_wellness": 4111,
+    "college_lifestyle": 3689,
+    "personal_finance": 3549
+  },
+  "format_split": {
+    "short": 13782,
+    "long_form": 6367
+  },
+  "is_simulated_price": true,
+  "static_snapshot_caveat": "subscriber_count_snapshot is a point-in-time snapshot from data collection, NOT a historical time series. It is excluded from the primary ML model to avoid temporal leakage and used only as a naive benchmark for the 'Most-Followed' baseline.",
+  "anonymized": true,
+  "private_map_location": "data/private_creator_map.json",
+  "prepared_at": "2026-12-31T07:05:08.519236+00:00"
+}

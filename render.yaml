@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: spend-it-right-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATA_MODE
+        value: real
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: AUTH_SECRET
+        generateValue: true
+      - key: ALLOWED_ORIGINS
+        value: http://localhost:5173,https://your-vercel-app.vercel.app
+      - key: ALLOWED_ORIGIN_REGEX
+        value: ^https://spend-it-right.*\.vercel\.app$
+      - key: DEMO_JUDGE_EMAIL
+        sync: false
+      - key: DEMO_JUDGE_PASSWORD
+        sync: false

@@ -1,0 +1,22 @@
+{
+  "model_type": "HistGradientBoostingRegressor(loss='quantile')",
+  "quantiles": [
+    0.1,
+    0.5,
+    0.9
+  ],
+  "conformal_method": "split_cqr_80pct",
+  "conformal_q_hat": 0.09796,
+  "eng_q80_rel_margin": 0.600833,
+  "val_empirical_coverage": 0.8004,
+  "data_mode": "real",
+  "is_bootstrap": false,
+  "cutoff_date": "2026-10-26T15:23:15Z",
+  "val_start_date": "2026-08-08T12:00:17Z",
+  "train_rows": 11383,
+  "val_rows": 4259,
+  "test_rows": 4287,
+  "feature_count": 24,
+  "static_snapshot_caveat": "subscriber_count_snapshot is a point-in-time snapshot from data collection, NOT a historical time series. It is excluded from the primary ML model to avoid temporal leakage and used only as a naive benchmark for the 'Most-Followed' baseline.",
+  "trained_at": "2026-12-31T07:05:14.869490+00:00"
+}

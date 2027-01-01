@@ -1,0 +1,574 @@
+{
+  "generated_at": "2026-12-31T08:21:22.942724+00:00",
+  "data_mode": "real",
+  "is_bootstrap": false,
+  "source": "YouTube Data API v3",
+  "fetched_at": "2026-12-31T07:04:57.412806+00:00",
+  "date_span": {
+    "start": "2018-03-02",
+    "end": "2026-12-31"
+  },
+  "total_creators": 110,
+  "total_posts": 20149,
+  "niche_split": {
+    "skincare_beauty": 4600,
+    "tech_gadgets": 4200,
+    "fitness_wellness": 4111,
+    "college_lifestyle": 3689,
+    "personal_finance": 3549
+  },
+  "format_split": {
+    "short": 13782,
+    "long_form": 6367
+  },
+  "coview_change_date": "2026-11-16",
+  "post_coview_change_count": 3016,
+  "coview_note": "Uploads on or after 2026-11-16 are flagged `post_coview_change=true` to account for YouTube's TV co-view attribution shift.",
+  "bootstrap_disclaimer": null,
+  "temporal_split": {
+    "val_start_date": "2026-08-08T12:00:17Z",
+    "cutoff_date": "2026-10-26T15:23:15Z",
+    "train_rows": 11383,
+    "val_rows": 4259,
+    "test_rows": 4287,
+    "past_only_leakage_check_passed": true,
+    "static_snapshot_caveat": "subscriber_count_snapshot is a point-in-time snapshot from data collection, NOT a historical time series. It is excluded from the primary ML model to avoid temporal leakage and used only as a naive benchmark for the 'Most-Followed' baseline."
+  },
+  "baselines": {
+    "influencer_intel": {
+      "mae": 243726.2,
+      "safe_mape_pct": 135.72,
+      "wape_pct": 68.29,
+      "spearman_r": 0.8379,
+      "spearman_p": 0.0
+    },
+    "rolling_average": {
+      "mae": 246510.9,
+      "safe_mape_pct": 138.92,
+      "wape_pct": 69.07,
+      "spearman_r": 0.8298,
+      "spearman_p": 0.0
+    },
+    "llm_zero_shot": {
+      "status": "completed",
+      "model": "gemini-3.5-flash-lite",
+      "n_samples": 40,
+      "metrics": {
+        "mae": 222987.7,
+        "safe_mape_pct": 105.74,
+        "wape_pct": 59.72,
+        "spearman_r": 0.8294,
+        "spearman_p": 0.0
+      },
+      "intel_on_same_sample": {
+        "mae": 183741.2,
+        "safe_mape_pct": 106.28,
+        "wape_pct": 49.21,
+        "spearman_r": 0.8274,
+        "spearman_p": 0.0
+      }
+    },
+    "lightgbm_optional": {
+      "status": "not_installed"
+    }
+  },
+  "calibration": {
+    "target_coverage_pct": 80.0,
+    "conformal_q_hat": 0.098,
+    "empirical_coverage_pct": 71.5,
+    "mean_width_views": 913663,
+    "mean_rel_width": 5.15,
+    "slices": {
+      "sparse_history": {
+        "count": 23,
+        "empirical_coverage_pct": 73.9,
+        "mean_width_views": 84552,
+        "mean_rel_width": 6.67
+      },
+      "experienced": {
+        "count": 4264,
+        "empirical_coverage_pct": 71.5,
+        "mean_width_views": 918135,
+        "mean_rel_width": 5.14
+      }
+    }
+  },
+  "portfolio_backtest": {
+    "1000000": {
+      "budget_inr": 1000000,
+      "budget_formatted": "\u20b910,00,000",
+      "optimizer": {
+        "allocated_inr": 1000000,
+        "predicted_views_range": [
+          822433,
+          2391517,
+          11023018
+        ],
+        "realized_views": 3145422,
+        "realized_engagement": 87452,
+        "creators_selected": 15,
+        "total_posts": 21,
+        "breakdown": [
+          {
+            "creator_id": "Creator_033",
+            "posts": 2,
+            "total_cost_inr": 180000,
+            "realized_views": 589368,
+            "realized_engagement": 13584,
+            "n_heldout_uploads_available": 57
+          },
+          {
+            "creator_id": "Creator_041",
+            "posts": 1,
+            "total_cost_inr": 130000,
+            "realized_views": 373865,
+            "realized_engagement": 16739,
+            "n_heldout_uploads_available": 36
+          },
+          {
+            "creator_id": "Creator_083",
+            "posts": 1,
+            "total_cost_inr": 130000,
+            "realized_views": 309326,
+            "realized_engagement": 10202,
+            "n_heldout_uploads_available": 43
+          },
+          {
+            "creator_id": "Creator_114",
+            "posts": 1,
+            "total_cost_inr": 75000,
+            "realized_views": 297203,
+            "realized_engagement": 10091,
+            "n_heldout_uploads_available": 33
+          },
+          {
+            "creator_id": "Creator_046",
+            "posts": 2,
+            "total_cost_inr": 70000,
+            "realized_views": 138130,
+            "realized_engagement": 4271,
+            "n_heldout_uploads_available": 54
+          },
+          {
+            "creator_id": "Creator_030",
+            "posts": 1,
+            "total_cost_inr": 65000,
+            "realized_views": 172073,
+            "realized_engagement": 5335,
+            "n_heldout_uploads_available": 27
+          },
+          {
+            "creator_id": "Creator_027",
+            "posts": 1,
+            "total_cost_inr": 65000,
+            "realized_views": 336681,
+            "realized_engagement": 6992,
+            "n_heldout_uploads_available": 22
+          },
+          {
+            "creator_id": "Creator_056",
+            "posts": 1,
+            "total_cost_inr": 50000,
+            "realized_views": 44659,
+            "realized_engagement": 1553,
+            "n_heldout_uploads_available": 34
+          },
+          {
+            "creator_id": "Creator_079",
+            "posts": 1,
+            "total_cost_inr": 50000,
+            "realized_views": 149245,
+            "realized_engagement": 2009,
+            "n_heldout_uploads_available": 63
+          },
+          {
+            "creator_id": "Creator_086",
+            "posts": 2,
+            "total_cost_inr": 40000,
+            "realized_views": 282688,
+            "realized_engagement": 9524,
+            "n_heldout_uploads_available": 25
+          },
+          {
+            "creator_id": "Creator_032",
+            "posts": 2,
+            "total_cost_inr": 40000,
+            "realized_views": 71551,
+            "realized_engagement": 1815,
+            "n_heldout_uploads_available": 50
+          },
+          {
+            "creator_id": "Creator_109",
+            "posts": 2,
+            "total_cost_inr": 30000,
+            "realized_views": 0,
+            "realized_engagement": 0,
+            "n_heldout_uploads_available": 0
+          },
+          {
+            "creator_id": "Creator_085",
+            "posts": 2,
+            "total_cost_inr": 30000,
+            "realized_views": 23471,
+            "realized_engagement": 689,
+            "n_heldout_uploads_available": 28
+          },
+          {
+            "creator_id": "Creator_068",
+            "posts": 1,
+            "total_cost_inr": 25000,
+            "realized_views": 293635,
+            "realized_engagement": 3511,
+            "n_heldout_uploads_available": 13
+          },
+          {
+            "creator_id": "Creator_100",
+            "posts": 1,
+            "total_cost_inr": 20000,
+            "realized_views": 63527,
+            "realized_engagement": 1137,
+            "n_heldout_uploads_available": 58
+          }
+        ]
+      },
+      "most_followed_baseline": {
+        "allocated_inr": 995000,
+        "realized_views": 2594701,
+        "realized_engagement": 44675,
+        "creators_selected": 5,
+        "total_posts": 11,
+        "breakdown": [
+          {
+            "creator_id": "Creator_009",
+            "posts": 3,
+            "total_cost_inr": 345000,
+            "realized_views": 973556,
+            "realized_engagement": 14023,
+            "n_heldout_uploads_available": 69
+          },
+          {
+            "creator_id": "Creator_077",
+            "posts": 3,
+            "total_cost_inr": 345000,
+            "realized_views": 967419,
+            "realized_engagement": 17514,
+            "n_heldout_uploads_available": 88
+          },
+          {
+            "creator_id": "Creator_081",
+            "posts": 1,
+            "total_cost_inr": 195000,
+            "realized_views": 587080,
+            "realized_engagement": 12549,
+            "n_heldout_uploads_available": 27
+          },
+          {
+            "creator_id": "Creator_107",
+            "posts": 2,
+            "total_cost_inr": 80000,
+            "realized_views": 66646,
+            "realized_engagement": 589,
+            "n_heldout_uploads_available": 34
+          },
+          {
+            "creator_id": "Creator_109",
+            "posts": 2,
+            "total_cost_inr": 30000,
+            "realized_views": 0,
+            "realized_engagement": 0,
+            "n_heldout_uploads_available": 0
+          }
+        ]
+      },
+      "views_lift_vs_most_followed_pct": 21.2,
+      "engagement_lift_vs_most_followed_pct": 95.8
+    },
+    "600000": {
+      "budget_inr": 600000,
+      "budget_formatted": "\u20b96,00,000",
+      "optimizer": {
+        "allocated_inr": 600000,
+        "predicted_views_range": [
+          577057,
+          1436892,
+          6725530
+        ],
+        "realized_views": 1634330,
+        "realized_engagement": 44027,
+        "creators_selected": 13,
+        "total_posts": 18,
+        "breakdown": [
+          {
+            "creator_id": "Creator_033",
+            "posts": 1,
+            "total_cost_inr": 90000,
+            "realized_views": 70535,
+            "realized_engagement": 3616,
+            "n_heldout_uploads_available": 57
+          },
+          {
+            "creator_id": "Creator_114",
+            "posts": 1,
+            "total_cost_inr": 75000,
+            "realized_views": 297203,
+            "realized_engagement": 10091,
+            "n_heldout_uploads_available": 33
+          },
+          {
+            "creator_id": "Creator_046",
+            "posts": 2,
+            "total_cost_inr": 70000,
+            "realized_views": 138130,
+            "realized_engagement": 4271,
+            "n_heldout_uploads_available": 54
+          },
+          {
+            "creator_id": "Creator_030",
+            "posts": 1,
+            "total_cost_inr": 65000,
+            "realized_views": 172073,
+            "realized_engagement": 5335,
+            "n_heldout_uploads_available": 27
+          },
+          {
+            "creator_id": "Creator_056",
+            "posts": 1,
+            "total_cost_inr": 50000,
+            "realized_views": 44659,
+            "realized_engagement": 1553,
+            "n_heldout_uploads_available": 34
+          },
+          {
+            "creator_id": "Creator_079",
+            "posts": 1,
+            "total_cost_inr": 50000,
+            "realized_views": 149245,
+            "realized_engagement": 2009,
+            "n_heldout_uploads_available": 63
+          },
+          {
+            "creator_id": "Creator_086",
+            "posts": 2,
+            "total_cost_inr": 40000,
+            "realized_views": 282688,
+            "realized_engagement": 9524,
+            "n_heldout_uploads_available": 25
+          },
+          {
+            "creator_id": "Creator_032",
+            "posts": 2,
+            "total_cost_inr": 40000,
+            "realized_views": 71551,
+            "realized_engagement": 1815,
+            "n_heldout_uploads_available": 50
+          },
+          {
+            "creator_id": "Creator_109",
+            "posts": 2,
+            "total_cost_inr": 30000,
+            "realized_views": 0,
+            "realized_engagement": 0,
+            "n_heldout_uploads_available": 0
+          },
+          {
+            "creator_id": "Creator_085",
+            "posts": 2,
+            "total_cost_inr": 30000,
+            "realized_views": 23471,
+            "realized_engagement": 689,
+            "n_heldout_uploads_available": 28
+          },
+          {
+            "creator_id": "Creator_068",
+            "posts": 1,
+            "total_cost_inr": 25000,
+            "realized_views": 293635,
+            "realized_engagement": 3511,
+            "n_heldout_uploads_available": 13
+          },
+          {
+            "creator_id": "Creator_100",
+            "posts": 1,
+            "total_cost_inr": 20000,
+            "realized_views": 63527,
+            "realized_engagement": 1137,
+            "n_heldout_uploads_available": 58
+          },
+          {
+            "creator_id": "Creator_018",
+            "posts": 1,
+            "total_cost_inr": 15000,
+            "realized_views": 27613,
+            "realized_engagement": 476,
+            "n_heldout_uploads_available": 63
+          }
+        ]
+      },
+      "most_followed_baseline": {
+        "allocated_inr": 600000,
+        "realized_views": 1254431,
+        "realized_engagement": 24597,
+        "creators_selected": 4,
+        "total_posts": 4,
+        "breakdown": [
+          {
+            "creator_id": "Creator_009",
+            "posts": 1,
+            "total_cost_inr": 115000,
+            "realized_views": 133833,
+            "realized_engagement": 1791,
+            "n_heldout_uploads_available": 69
+          },
+          {
+            "creator_id": "Creator_077",
+            "posts": 1,
+            "total_cost_inr": 115000,
+            "realized_views": 405015,
+            "realized_engagement": 8853,
+            "n_heldout_uploads_available": 88
+          },
+          {
+            "creator_id": "Creator_081",
+            "posts": 1,
+            "total_cost_inr": 195000,
+            "realized_views": 587080,
+            "realized_engagement": 12549,
+            "n_heldout_uploads_available": 27
+          },
+          {
+            "creator_id": "Creator_014",
+            "posts": 1,
+            "total_cost_inr": 175000,
+            "realized_views": 128503,
+            "realized_engagement": 1404,
+            "n_heldout_uploads_available": 54
+          }
+        ]
+      },
+      "views_lift_vs_most_followed_pct": 30.3,
+      "engagement_lift_vs_most_followed_pct": 79.0
+    }
+  },
+  "trend_summary": [
+    {
+      "topic_key": "personal_finance",
+      "kind": "niche",
+      "label": "Rising",
+      "forecast_growth_pct": 22.7,
+      "momentum_score": 0.8776,
+      "trend_multiplier": 1.151,
+      "recent_4w_median_views": 74148.2,
+      "prior_8w_median_views": 59475.5,
+      "weekly_post_volume": 62.5,
+      "median_eng_rate": 0.0309
+    },
+    {
+      "topic_key": "skincare_beauty",
+      "kind": "niche",
+      "label": "Stable",
+      "forecast_growth_pct": -4.9,
+      "momentum_score": 0.4184,
+      "trend_multiplier": 0.9674,
+      "recent_4w_median_views": 47809.5,
+      "prior_8w_median_views": 48923.2,
+      "weekly_post_volume": 85.5,
+      "median_eng_rate": 0.01853
+    },
+    {
+      "topic_key": "college_lifestyle",
+      "kind": "niche",
+      "label": "Cooling",
+      "forecast_growth_pct": -7.7,
+      "momentum_score": 0.3709,
+      "trend_multiplier": 0.9484,
+      "recent_4w_median_views": 61192.8,
+      "prior_8w_median_views": 65718.5,
+      "weekly_post_volume": 59.75,
+      "median_eng_rate": 0.03126
+    },
+    {
+      "topic_key": "fitness_wellness",
+      "kind": "niche",
+      "label": "Cooling",
+      "forecast_growth_pct": -35.6,
+      "momentum_score": 0.08,
+      "trend_multiplier": 0.7627,
+      "recent_4w_median_views": 20825.5,
+      "prior_8w_median_views": 39914.2,
+      "weekly_post_volume": 54.5,
+      "median_eng_rate": 0.03002
+    },
+    {
+      "topic_key": "tech_gadgets",
+      "kind": "niche",
+      "label": "Cooling",
+      "forecast_growth_pct": -38.8,
+      "momentum_score": 0.08,
+      "trend_multiplier": 0.76,
+      "recent_4w_median_views": 125099.0,
+      "prior_8w_median_views": 226047.5,
+      "weekly_post_volume": 131.75,
+      "median_eng_rate": 0.02027
+    }
+  ],
+  "failure_cases": [
+    {
+      "post_id": "post_020889",
+      "creator_id": "Creator_087",
+      "niche": "tech_gadgets",
+      "actual_views": 92108468,
+      "predicted_band": [
+        2229763,
+        9871103,
+        32654534
+      ],
+      "prior_niche_posts": 197,
+      "note": "Realized 9,21,08,468 views vs 80% band [22,29,763\u20133,26,54,534] (above upper bound (viral outlier))."
+    },
+    {
+      "post_id": "post_015921",
+      "creator_id": "Creator_087",
+      "niche": "tech_gadgets",
+      "actual_views": 38109076,
+      "predicted_band": [
+        1263786,
+        5245123,
+        32446742
+      ],
+      "prior_niche_posts": 140,
+      "note": "Realized 3,81,09,076 views vs 80% band [12,63,786\u20133,24,46,742] (above upper bound (viral outlier))."
+    },
+    {
+      "post_id": "post_020486",
+      "creator_id": "Creator_087",
+      "niche": "tech_gadgets",
+      "actual_views": 28684119,
+      "predicted_band": [
+        674787,
+        3771506,
+        26249432
+      ],
+      "prior_niche_posts": 193,
+      "note": "Realized 2,86,84,119 views vs 80% band [6,74,787\u20132,62,49,432] (above upper bound (viral outlier))."
+    },
+    {
+      "post_id": "post_017286",
+      "creator_id": "Creator_098",
+      "niche": "tech_gadgets",
+      "actual_views": 27914555,
+      "predicted_band": [
+        2827400,
+        7145440,
+        16114785
+      ],
+      "prior_niche_posts": 190,
+      "note": "Realized 2,79,14,555 views vs 80% band [28,27,400\u20131,61,14,785] (above upper bound (viral outlier))."
+    }
+  ],
+  "charts": [
+    "reports/charts/model_comparison.png",
+    "reports/charts/calibration_coverage.png",
+    "reports/charts/backtest_portfolio.png",
+    "reports/charts/topic_momentum.png"
+  ]
+}

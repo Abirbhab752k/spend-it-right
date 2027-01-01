@@ -64,6 +64,18 @@ def test_password_validation_rules() -> None:
         assert err
 
 
+def test_vercel_auth_state_uses_writable_tmp_directory(tmp_path: Path, monkeypatch) -> None:
+    monkeypatch.setenv("VERCEL", "1")
+    monkeypatch.setenv("TMPDIR", str(tmp_path))
+    monkeypatch.delenv("AUTH_DATA_DIR", raising=False)
+
+    auth = AuthManager()
+
+    assert auth.users_path == tmp_path / "spend-it-right" / "private_users.json"
+    assert auth.users_path.exists()
+    assert (tmp_path / "spend-it-right" / "private_auth_secret.txt").exists()
+
+
 def test_auth_signup_login_logout_and_biometric_lifecycle(tmp_path: Path) -> None:
     temp_users = tmp_path / "private_users.json"
     temp_auth = AuthManager(users_path=temp_users)

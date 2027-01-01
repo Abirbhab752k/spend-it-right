@@ -16,9 +16,16 @@ from typing import Any
 
 from data_pipeline.schema import DATA_DIR
 
-USERS_DB_PATH = DATA_DIR / "private_users.json"
-AUTH_SECRET_PATH = DATA_DIR / "private_auth_secret.txt"
 SESSION_TTL_SECONDS = 7 * 24 * 3600
+
+
+def _auth_data_dir() -> Path:
+    configured_dir = os.getenv("AUTH_DATA_DIR", "").strip()
+    if configured_dir:
+        return Path(configured_dir)
+    if os.getenv("VERCEL"):
+        return Path(os.getenv("TMPDIR", "/tmp")) / "spend-it-right"
+    return DATA_DIR
 
 # Username: starts & ends with alphanumeric (single-char ok), allows [A-Za-z0-9._%+-], no ".."
 _LOCAL_PART_RE = re.compile(r"^(?:[A-Za-z0-9]|[A-Za-z0-9][A-Za-z0-9._%+-]*[A-Za-z0-9])$")
@@ -114,21 +121,23 @@ def _load_or_create_secret() -> bytes:
     env_secret = os.getenv("AUTH_SECRET", "").strip()
     if env_secret:
         return env_secret.encode("utf-8")
-    DATA_DIR.mkdir(parents=True, exist_ok=True)
-    if AUTH_SECRET_PATH.exists():
-        raw = AUTH_SECRET_PATH.read_text(encoding="utf-8").strip()
+    data_dir = _auth_data_dir()
+    secret_path = data_dir / "private_auth_secret.txt"
+    data_dir.mkdir(parents=True, exist_ok=True)
+    if secret_path.exists():
+        raw = secret_path.read_text(encoding="utf-8").strip()
         if raw:
             return raw.encode("utf-8")
     generated = secrets.token_hex(32)
-    AUTH_SECRET_PATH.write_text(generated, encoding="utf-8")
+    secret_path.write_text(generated, encoding="utf-8")
     return generated.encode("utf-8")
 
 
 class AuthManager:
     """Thread-safe persistent user store with scrypt auth, HMAC tokens, and WebAuthn bindings."""
 
-    def __init__(self, users_path: Path = USERS_DB_PATH) -> None:
-        self.users_path = users_path
+    def __init__(self, users_path: Path | None = None) -> None:
+        self.users_path = users_path or (_auth_data_dir() / "private_users.json")
         self.users_path.parent.mkdir(parents=True, exist_ok=True)
         self._lock = threading.Lock()
         self._secret = _load_or_create_secret()

@@ -8,4 +8,4 @@ pythonpath = ["."]
 testpaths = ["tests"]
 
 [tool.vercel]
-entrypoint = "backend.main:app"
+entrypoint = "app:app"
